@@ -1,7 +1,7 @@
 # WardenPoint Python SDK
 
 [![CI](https://github.com/WardenPoint/wardenpoint-python/actions/workflows/ci.yml/badge.svg)](https://github.com/WardenPoint/wardenpoint-python/actions/workflows/ci.yml)
-[![PyPI](https://img.shields.io/pypi/v/wardenpoint.svg)](https://pypi.org/project/wardenpoint/)
+[![PyPI](https://img.shields.io/pypi/v/wardenpoint)](https://pypi.org/project/wardenpoint/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 Official Python SDK for [WardenPoint](https://wardenpoint.com) — incident
