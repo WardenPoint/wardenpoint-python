@@ -61,6 +61,43 @@ def reconcile_invoices():
     ...
 ```
 
+## Get paged from your logs — one line
+
+Attach `WardenPointHandler` to any logger and `ERROR`-level records page
+on-call through WardenPoint — phone call, Telegram voice, escalation chain,
+all of it.
+
+```python
+import logging
+from wardenpoint import WardenPointHandler
+
+logging.getLogger().addHandler(WardenPointHandler(group="oncall"))
+
+logging.error("payments DB is down")     # -> pages on-call
+```
+
+It is built to stay out of your application's way:
+
+- **Non-blocking** — records go to a background worker thread, so the logging
+  call returns immediately; the bounded queue drops on overload instead of
+  stalling your app.
+- **Throttled** — the same error pages at most once per `throttle_window`
+  (default 300s); suppressed repeats are counted on the next alert.
+- **Bulletproof** — never raises into your code, surfaces delivery failures on
+  `stderr`, and ignores its own log records (no feedback loop).
+
+```python
+WardenPointHandler(
+    recipient="Ops On-Call",   # or group="<group-uuid>"
+    level=logging.ERROR,       # minimum level to page on
+    throttle_window=300,       # seconds; 0 disables dedup
+    include_traceback=True,    # attach traceback when exc_info is set
+)
+```
+
+Pairs well with `guard()`/`on_failure()` above: use those for the blocks you
+care about, and the handler as a catch-all for everything that hits `ERROR`.
+
 ## Configuration
 
 | Setting | Argument | Environment |
